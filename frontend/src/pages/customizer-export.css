@@ -1,0 +1,226 @@
+/* frontend/src/pages/customizer-export.css */
+.customizer-shell {
+  padding: 24px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.customizer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(147, 51, 234, 0.1));
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin: 20px 0 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+              0 0 60px rgba(59, 130, 246, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.customizer-toolbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.customizer-toolbar:hover::before {
+  left: 100%;
+}
+
+.customizer-toolbar:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4),
+              0 0 80px rgba(59, 130, 246, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #60a5fa);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.download-btn {
+  border: 0;
+  cursor: pointer;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 16px;
+  color: white;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #3b82f6);
+  background-size: 200% 200%;
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4),
+              0 0 40px rgba(139, 92, 246, 0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  animation: buttonPulse 2s ease-in-out infinite;
+}
+
+.download-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.download-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.download-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.6),
+              0 0 60px rgba(139, 92, 246, 0.4);
+  background-position: 100% 50%;
+}
+
+.download-btn:active { 
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes buttonPulse {
+  0%, 100% {
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4),
+                0 0 40px rgba(139, 92, 246, 0.2);
+  }
+  50% {
+    box-shadow: 0 15px 40px rgba(59, 130, 246, 0.6),
+                0 0 60px rgba(139, 92, 246, 0.4);
+  }
+}
+
+.preview-card {
+  background:
+    radial-gradient(1400px 500px at 50% -20%, rgba(59, 130, 246, 0.15), transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 2px solid rgba(59, 130, 246, 0.25);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5),
+              0 0 80px rgba(59, 130, 246, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  min-height: 480px;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.preview-card:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.6),
+              0 0 100px rgba(59, 130, 246, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Example preview placeholder – replace with your actual preview styles */
+.tee {
+  display: grid;
+  place-items: center;
+  min-height: 400px;
+  position: relative;
+  z-index: 1;
+}
+
+.tee-body {
+  width: 320px;
+  height: 380px;
+  background: linear-gradient(145deg, #1f2937, #111827);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+              inset 0 2px 4px rgba(255, 255, 255, 0.1),
+              inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.tee-body:hover {
+  transform: scale(1.02) translateY(-5px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6),
+              inset 0 2px 6px rgba(255, 255, 255, 0.15),
+              inset 0 -2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.tee-art {
+  position: absolute;
+  inset: 28px;
+  display: grid;
+  place-items: center;
+  color: #e5e7eb;
+  border: 2px dashed rgba(59, 130, 246, 0.4);
+  border-radius: 16px;
+  background: rgba(59, 130, 246, 0.05);
+  transition: all 0.3s ease;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.tee-art:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  background: rgba(59, 130, 246, 0.1);
+  color: #ffffff;
+}

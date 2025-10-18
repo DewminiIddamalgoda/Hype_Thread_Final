@@ -1,0 +1,348 @@
+
+  
+  .inventory-page {
+    display: flex;
+    height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+  }
+
+  .inventory-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .inventory-search {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(99,102,241,0.5);
+    outline: none;
+    flex: 1;
+    min-width: 180px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+  }
+  
+  .inventory-filter {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(99,102,241,0.5);
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    cursor: pointer;
+  }
+  
+  .btn-initialize {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: none;
+    background: #3b82f6;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-initialize:hover {
+    filter: brightness(1.2);
+  }
+  
+  
+  .inventory-main {
+    margin-left: 250px;
+    flex: 1;
+    padding: 28px 28px 36px;
+    overflow-y: auto;
+  
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(59,130,246,0.10), transparent 60%),
+      radial-gradient(1200px 600px at 100% 0%, rgba(168,85,247,0.10), transparent 60%),
+      radial-gradient(900px 450px at 50% 100%, rgba(16,185,129,0.08), transparent 60%),
+      linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 45%, var(--bg-2) 100%);
+  }
+  
+  .search-wrapper {
+    position: relative;
+  }
+  
+  .search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(17,24,39,0.95);
+    border: 1px solid #3b82f6;
+    border-radius: 8px;
+    z-index: 10;
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+  }
+  
+  .search-suggestions li {
+    padding: 6px 12px;
+    cursor: pointer;
+    color: var(--text);
+    transition: background 0.2s;
+  }
+  
+  .search-suggestions li:hover {
+    background: rgba(59,130,246,0.3);
+  }
+  
+
+  /* Inventory title */
+  .inventory-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #93c5fd, #fff, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 10px rgba(99,102,241,0.25);
+    animation: fadeInDown 0.7s ease forwards;
+  }
+  
+/* Summary Cards */
+.summary-cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  
+  /* Individual Card */
+  .summary-cards .card {
+    flex: 1;
+    background: linear-gradient(180deg, rgba(11,18,32,0.8), rgba(17,24,39,0.92));
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+    cursor: default;
+    animation: floatCard 3s ease-in-out infinite;
+  
+    /* New: Align icon and text */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* spacing between icon and text */
+  }
+  
+  /* Hover Animation for Cards */
+  .summary-cards .card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, var(--accent-2), var(--accent-1), var(--accent-3));
+    color: var(--text);
+  }
+  
+  /* Card Text and Value */
+  .summary-cards .card span {
+    display: block;
+    margin-top: 6px; /* reduced to keep spacing nice with icon */
+    font-weight: 700;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+  }
+  
+  /* Animate value on hover */
+  .summary-cards .card:hover span {
+    transform: scale(1.1);
+  }
+  
+  /* Optional: Icon inside cards (for sizing) */
+  .summary-cards .card svg {
+    font-size: 22px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+  
+  /* Optional: Icon scale on hover */
+  .summary-cards .card:hover svg {
+    transform: scale(1.2);
+  }  
+  
+  /* Divider */
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, rgba(99,102,241,0.1), rgba(99,102,241,0.6), rgba(99,102,241,0.1));
+    margin: 30px 0;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+    animation: glowPulse 2s infinite alternate;
+  }
+  
+  /* Floating & fade-in animations */
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  
+  @keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes glowPulse {
+    0% { box-shadow: 0 2px 6px rgba(99,102,241,0.3); }
+    100% { box-shadow: 0 2px 12px rgba(99,102,241,0.6); }
+  }
+  
+  /*PDF Button*/
+  .btn-download-pdf {
+    padding: 8px 16px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  
+  .btn-download-pdf:hover {
+    background-color: #2563eb;
+  }
+  
+  /* Table container & table */
+  /* Table container */
+.table-container {
+    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  
+  /* Inventory Table */
+  .inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+    font-size: 14px;
+    background: linear-gradient(180deg, rgba(11,18,32,0.85), rgba(17,24,39,0.95));
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  /* Table header */
+  .inventory-table th {
+    padding: 12px;
+    background: rgba(17,24,39,0.9);
+    color: #a1a1aa;
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 1px solid rgba(99,102,241,0.25);
+  }
+  
+  /* Table rows */
+  .inventory-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(55,65,81,0.5);
+    color: var(--text);
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  
+  /* Even rows subtle gradient */
+  .inventory-table tr.even-row {
+    background: rgba(255,255,255,0.02);
+  }
+  
+  /* Hover effect on rows */
+  .inventory-table tr:hover {
+    background: rgba(59,130,246,0.1);
+    transform: scale(1.01);
+    box-shadow: 0 2px 12px rgba(59,130,246,0.3);
+  }
+  
+  /* Buttons inside table */
+.inventory-table button {
+    padding: 6px 12px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 4px rgba(96,165,250,0.5);
+    color: #fff;
+  }
+  
+  /* Hover effect for all buttons */
+  .inventory-table button:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+  }
+  
+  .quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .quantity-control input {
+    width: 50px;
+    text-align: center;
+    padding: 4px;
+    border-radius: 6px;
+    border: 1px solid rgba(99,102,241,0.5);
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    outline: none;
+  
+    /* Remove default number input arrows */
+    -moz-appearance: textfield; /* Firefox */
+  }
+  
+  .quantity-control input::-webkit-outer-spin-button,
+  .quantity-control input::-webkit-inner-spin-button {
+    -webkit-appearance: none; /* Chrome, Safari, Edge */
+    margin: 0;
+  }
+  
+  
+  .quantity-control input:focus {
+    border-color: var(--accent-1);
+    box-shadow: 0 0 4px rgba(96,165,250,0.5);
+  }
+  
+  .quantity-control button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }  
+
+  /* Plus button (green) */
+  .inventory-table .btn-plus {
+    background-color: #05ff43af;
+    box-shadow: 0 0 4px rgba(16, 185, 38, 0.6);
+    color: #fff;
+  }
+  
+  .inventory-table .btn-plus:hover {
+    box-shadow: 0 0 10px rgba(30, 255, 0, 0.9);
+  }
+  
+  .inventory-table .btn-minus {
+    background-color: #e70f0f;
+    box-shadow: 0 0 4px rgba(239,68,68,0.6);
+    color: #fff;
+  }
+  
+  .inventory-table .btn-minus:hover {
+    box-shadow: 0 0 10px rgba(233, 8, 8, 0.9);
+  }
+  
+  
+  
+  

@@ -1,0 +1,773 @@
+/* Creative styling for the cart page without touching component internals */
+
+:root {
+  --bg: #0b1220;
+  --bg-2: #0f172a;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent-1: #60a5fa;
+  --accent-3: #34d399;
+  --card-border: rgba(148, 163, 184, 0.25);
+  --card-glow: rgba(59, 130, 246, 0.15);
+  --checkout-bg: rgba(15,23,42,0.95);
+  --checkout-card: rgba(30,41,59,0.8);
+}
+
+/* Page wrapper */
+.cart-page {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  background: radial-gradient(1200px 800px at 10% -10%, rgba(59,130,246,0.12), transparent 60%),
+              radial-gradient(1000px 700px at 110% 10%, rgba(16,185,129,0.10), transparent 60%),
+              linear-gradient(to right, #070024, #1a283f, #070024);
+  color: var(--text);
+  /* Increased top padding to ensure content clears the navbar */
+  padding: 120px 20px 80px;
+  overflow-x: hidden;
+}
+
+/* Decorative orbs */
+.cart-page::before,
+.cart-page::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.18;
+  z-index: 0;
+  pointer-events: none;
+}
+.cart-page::before {
+  top: -140px;
+  left: -140px;
+  background: radial-gradient(circle at 30% 30%, rgba(59,130,246,0.6), transparent 60%);
+  animation: floatA 14s ease-in-out infinite;
+}
+.cart-page::after {
+  bottom: -160px;
+  right: -160px;
+  background: radial-gradient(circle at 70% 70%, rgba(16,185,129,0.6), transparent 60%);
+  animation: floatB 16s ease-in-out infinite;
+}
+
+/* Layout constraint so existing inline-styled cards look centered */
+.cart-page > div {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Subtle grid pattern overlay */
+.cart-page .grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 10%, black 40%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Admin-style modal - Clean dark navy theme */
+.cart-page [style*="maxWidth: 600px"] {
+  background: rgba(15,30,60,0.98) !important;
+  border: 1px solid rgba(59,130,246,0.3) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.9), 
+              0 0 0 1px rgba(59,130,246,0.15) inset !important;
+  backdrop-filter: blur(16px) !important;
+  animation: modalSlideIn 0.4s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* Remove any white background from form element wrapper inside the modal */
+.cart-page [style*="maxWidth: 600px"] form {
+  background: transparent !important;
+}
+
+/* Force all white/light backgrounds inside modal to dark blue */
+.cart-page [style*="maxWidth: 600px"] * {
+  background-color: transparent !important;
+}
+
+.cart-page [style*="maxWidth: 600px"] > div {
+  background: linear-gradient(135deg, rgba(15,23,42,0.98) 0%, rgba(30,58,138,0.98) 50%, rgba(15,23,42,0.98) 100%) !important;
+}
+
+/* Override any white or light backgrounds in the form area */
+.cart-page [style*="maxWidth: 600px"] div[style*="gap: 20"],
+.cart-page [style*="maxWidth: 600px"] div[style*="display: grid"] {
+  background: transparent !important;
+}
+
+/* Modal slide-in animation */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Buttons hover polish (descendant selectors only) */
+.cart-page button {
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.cart-page button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+}
+
+/* Primary gradient treatment for CTA-like buttons in cart header/empty state */
+.cart-page .card-cta,
+.cart-page [style*="Proceed to Checkout"],
+.cart-page [style*="Add Item"] {
+  backdrop-filter: saturate(1.2);
+}
+
+/* Images polish in cart list */
+.cart-page [style*="background: url("] {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* Admin Catalog Style - Clean Full-Width Inputs */
+.cart-page input[type="text"],
+.cart-page input[type="email"],
+.cart-page input[type="tel"],
+.cart-page input[type="number"],
+.cart-page input[type="url"],
+.cart-page select,
+.cart-page textarea {
+  outline: none !important;
+  background: rgba(20,40,80,0.6) !important;
+  border: 1px solid rgba(59,130,246,0.25) !important;
+  color: #e5e7eb !important;
+  border-radius: 6px !important;
+  padding: 14px 16px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+  width: 100% !important;
+}
+
+.cart-page input:focus,
+.cart-page select:focus,
+.cart-page textarea:focus {
+  border-color: rgba(59,130,246,0.6) !important;
+  background: rgba(20,40,80,0.8) !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15) !important;
+}
+
+.cart-page input:hover,
+.cart-page select:hover,
+.cart-page textarea:hover {
+  border-color: rgba(59,130,246,0.4) !important;
+}
+
+/* Placeholder color */
+.cart-page ::placeholder { color: rgba(229,231,235,0.55); }
+
+/* Select beautification */
+.cart-page select {
+  appearance: none;
+  background-image: linear-gradient(180deg, rgba(17,24,39,0.65), rgba(17,24,39,0.55)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2360a5fa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, calc(100% - 12px) center;
+  background-size: cover, 14px;
+  padding-right: 36px;
+}
+
+/* Form label polish */
+.cart-page label { color: var(--text); opacity: .9; }
+
+/* Modal scroll area scrollbar (Add Item form) */
+.cart-page [style*="overflow-y: auto"]::-webkit-scrollbar { width: 10px; }
+.cart-page [style*="overflow-y: auto"]::-webkit-scrollbar-track { background: rgba(148,163,184,0.12); border-radius: 999px; }
+.cart-page [style*="overflow-y: auto"]::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.32); border-radius: 999px; }
+.cart-page [style*="overflow-y: auto"]::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.45); }
+
+/* Submit button hover in Add Item modal */
+.cart-page button[type="submit"]:hover { filter: brightness(1.07); }
+
+/* Sticky summary elevation */
+.cart-page [style*="position: 'sticky'"] {
+  box-shadow: 0 8px 28px rgba(59,130,246,0.08);
+}
+
+/* Keyframes referenced in inline styles */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes floatA {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(18px) translateX(12px); }
+}
+@keyframes floatB {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-16px) translateX(-10px); }
+}
+
+/* Professional Modal Header Styling */
+.cart-page [style*="maxWidth: 600px"] h2 {
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 25px rgba(96,165,250,0.4));
+  position: relative;
+  padding-bottom: 16px !important;
+  margin-bottom: 24px !important;
+}
+
+/* Professional underline for header */
+.cart-page [style*="maxWidth: 600px"] h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(59,130,246,0.6), transparent);
+  box-shadow: 0 0 10px rgba(59,130,246,0.5);
+}
+
+/* Close Button Enhancement */
+.cart-page [style*="maxWidth: 600px"] button[style*="rgba(239,68,68"] {
+  transition: all 0.3s ease !important;
+}
+.cart-page [style*="maxWidth: 600px"] button[style*="rgba(239,68,68"]:hover {
+  background: rgba(239,68,68,0.3) !important;
+  transform: scale(1.1) rotate(90deg) !important;
+  box-shadow: 0 4px 16px rgba(239,68,68,0.4) !important;
+}
+
+/* Image Selection Grid Enhancement */
+.cart-page [style*="gridTemplateColumns: repeat(auto-fit"] > div {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+}
+.cart-page [style*="gridTemplateColumns: repeat(auto-fit"] > div:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(59,130,246,0.4) !important;
+  border-color: rgba(99,102,241,0.5) !important;
+}
+.cart-page [style*="gridTemplateColumns: repeat(auto-fit"] > div::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(59,130,246,0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.cart-page [style*="gridTemplateColumns: repeat(auto-fit"] > div:hover::before {
+  opacity: 1;
+}
+
+/* Form Labels Enhancement - Dark Blue */
+.cart-page label {
+  color: #60a5fa !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-size: 12px !important;
+  background: rgba(30,58,138,0.3) !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  border-left: 3px solid rgba(59,130,246,0.6) !important;
+  display: inline-block !important;
+  margin-bottom: 8px !important;
+}
+
+/* Remove white backgrounds from label containers */
+.cart-page [style*="maxWidth: 600px"] div > label,
+.cart-page [style*="maxWidth: 600px"] div:has(label) {
+  background: transparent !important;
+}
+
+/* Ensure all text and label areas are transparent */
+.cart-page [style*="maxWidth: 600px"] div[style*="marginBottom"],
+.cart-page [style*="maxWidth: 600px"] div[style*="display: block"] {
+  background: transparent !important;
+}
+
+/* Submit Button Enhancement */
+.cart-page button[type="submit"] {
+  background: linear-gradient(135deg, rgba(16,185,129,0.4), rgba(5,150,105,0.5)) !important;
+  border: 2px solid rgba(16,185,129,0.6) !important;
+  box-shadow: 0 8px 24px rgba(16,185,129,0.3) !important;
+  position: relative;
+  overflow: hidden;
+}
+.cart-page button[type="submit"]::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+.cart-page button[type="submit"]:hover::before {
+  width: 400px;
+  height: 400px;
+}
+.cart-page button[type="submit"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 32px rgba(16,185,129,0.5) !important;
+  border-color: rgba(16,185,129,0.8) !important;
+}
+.cart-page button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Error Message Styling */
+.cart-page [style*="color: #ef4444"] {
+  background: rgba(239,68,68,0.1);
+  padding: 6px 12px !important;
+  border-radius: 8px;
+  border-left: 3px solid #ef4444;
+  font-weight: 600 !important;
+  animation: errorShake 0.4s ease;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Textarea Enhancement */
+.cart-page textarea {
+  min-height: 80px !important;
+  resize: vertical !important;
+  font-family: inherit !important;
+  line-height: 1.6 !important;
+}
+
+/* Modal Overlay Enhancement */
+.cart-page > div > div[style*="position: fixed"] {
+  backdrop-filter: blur(8px) !important;
+  background: rgba(0,0,0,0.85) !important;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Admin-style Form Sections - Clean and Simple */
+.cart-page [style*="maxWidth: 600px"] form > div {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+.cart-page [style*="maxWidth: 600px"] form > div > div {
+  position: relative;
+  padding: 0 !important;
+  margin-bottom: 20px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  border: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
+
+/* Professional Grid Spacing */
+.cart-page [style*="maxWidth: 600px"] div[style*="gridTemplateColumns"] {
+  gap: 20px !important;
+}
+
+/* Enhanced Scrollbar */
+.cart-page [style*="maxWidth: 600px"]::-webkit-scrollbar {
+  width: 12px;
+}
+
+.cart-page [style*="maxWidth: 600px"]::-webkit-scrollbar-track {
+  background: rgba(15,23,42,0.5);
+  border-radius: 10px;
+}
+
+.cart-page [style*="maxWidth: 600px"]::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(59,130,246,0.5), rgba(99,102,241,0.5));
+  border-radius: 10px;
+  border: 2px solid rgba(15,23,42,0.5);
+}
+
+.cart-page [style*="maxWidth: 600px"]::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(59,130,246,0.7), rgba(99,102,241,0.7));
+}
+
+/* Professional spacing for form elements */
+.cart-page [style*="maxWidth: 600px"] form {
+  padding: 10px !important;
+}
+
+/* ========================================
+   CART ITEMS STYLING - CHECKOUT PAGE STYLE
+   ======================================== */
+
+/* Main cart container styling */
+.cart-page > div > div[style*="background: linear-gradient"] {
+  background: linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(30,41,59,0.9) 100%) !important;
+  border: 1px solid rgba(59,130,246,0.3) !important;
+  border-radius: 20px !important;
+  padding: 32px !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8), 
+              0 0 0 1px rgba(59,130,246,0.2) inset !important;
+}
+
+/* Cart header section */
+.cart-page h2[style*="fontSize: 24"] {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  color: #60a5fa !important;
+  margin-bottom: 24px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 2px solid rgba(59,130,246,0.3) !important;
+}
+
+/* Individual cart item cards */
+.cart-page div[style*="gridTemplateColumns: '80px 1fr auto auto'"],
+.cart-page div[style*="gridTemplateColumns: '100px 1fr auto auto auto'"] {
+  background: linear-gradient(135deg, rgba(30,41,59,0.6), rgba(15,23,42,0.8)) !important;
+  border: 1px solid rgba(59,130,246,0.25) !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+}
+
+.cart-page div[style*="gridTemplateColumns: '80px 1fr auto auto'"]:hover,
+.cart-page div[style*="gridTemplateColumns: '100px 1fr auto auto auto'"]:hover {
+  background: linear-gradient(135deg, rgba(30,41,59,0.8), rgba(15,23,42,0.9)) !important;
+  border-color: rgba(59,130,246,0.4) !important;
+  transform: translateX(5px) !important;
+  box-shadow: 0 6px 20px rgba(59,130,246,0.3) !important;
+}
+
+/* Cart item images */
+.cart-page div[style*="background: url("] {
+  border: 2px solid rgba(59,130,246,0.3) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5) !important;
+  transition: all 0.3s ease !important;
+}
+
+.cart-page div[style*="gridTemplateColumns"]:hover div[style*="background: url("] {
+  border-color: rgba(59,130,246,0.5) !important;
+  box-shadow: 0 8px 24px rgba(59,130,246,0.4) !important;
+  transform: scale(1.05) !important;
+}
+
+/* Cart item titles */
+.cart-page div[style*="gridTemplateColumns"] h4 {
+  color: #e5e7eb !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  margin-bottom: 10px !important;
+}
+
+/* Cart item metadata (size, color) */
+.cart-page div[style*="gridTemplateColumns"] div[style*="display: flex"] span {
+  color: #9ca3af !important;
+  font-size: 14px !important;
+}
+
+/* Quantity display */
+.cart-page div[style*="minWidth: 100"],
+.cart-page div[style*="minWidth: 120"] {
+  background: rgba(59,130,246,0.15) !important;
+  border: 1px solid rgba(59,130,246,0.3) !important;
+  border-radius: 12px !important;
+  padding: 10px 18px !important;
+  color: #60a5fa !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
+}
+
+/* Price display */
+.cart-page div[style*="textAlign: right"] div[style*="fontSize: 16"],
+.cart-page div[style*="textAlign: right"] div[style*="fontSize: 20"] {
+  color: #10b981 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 10px rgba(16,185,129,0.3) !important;
+}
+
+/* Order Summary Card */
+.cart-page div[style*="minWidth: 300"],
+.cart-page div[style*="minWidth: 400"] {
+  background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.95)) !important;
+  border: 2px solid rgba(59,130,246,0.3) !important;
+  border-radius: 20px !important;
+  padding: 28px !important;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.6), 
+              0 0 0 1px rgba(59,130,246,0.2) inset !important;
+}
+
+/* Order Summary Title */
+.cart-page div[style*="minWidth: 300"] h3,
+.cart-page div[style*="minWidth: 400"] h3 {
+  color: #60a5fa !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 2px solid rgba(59,130,246,0.3) !important;
+}
+
+/* Summary rows */
+.cart-page div[style*="minWidth: 300"] div[style*="justifyContent: 'space-between'"],
+.cart-page div[style*="minWidth: 400"] div[style*="justifyContent: 'space-between'"] {
+  color: #d1d5db !important;
+  font-size: 16px !important;
+  padding: 8px 0 !important;
+}
+
+/* Total amount */
+.cart-page div[style*="fontSize: 18"][style*="fontWeight: 700"] span:last-child,
+.cart-page div[style*="fontSize: 24"][style*="fontWeight: 800"] span:last-child {
+  color: #10b981 !important;
+  font-size: 26px !important;
+  text-shadow: 0 0 20px rgba(16,185,129,0.5) !important;
+}
+
+/* Checkout/Proceed button */
+.cart-page button[style*="Proceed to Checkout"],
+.cart-page button[style*="width: '100%'"][style*="fontSize: 16"],
+.cart-page button[style*="width: '100%'"][style*="fontSize: 18"] {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  border: 2px solid rgba(16,185,129,0.6) !important;
+  border-radius: 16px !important;
+  padding: 18px 32px !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: white !important;
+  box-shadow: 0 10px 30px rgba(16,185,129,0.4) !important;
+  transition: all 0.3s ease !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.cart-page button[style*="Proceed to Checkout"]:hover,
+.cart-page button[style*="width: '100%'"][style*="fontSize: 16"]:hover,
+.cart-page button[style*="width: '100%'"][style*="fontSize: 18"]:hover {
+  background: linear-gradient(135deg, #059669, #047857) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 15px 40px rgba(16,185,129,0.6) !important;
+}
+
+/* Remove/Delete button */
+.cart-page button[style*="rgba(239,68,68"] {
+  background: linear-gradient(135deg, rgba(239,68,68,0.3), rgba(220,38,38,0.4)) !important;
+  border: 1px solid rgba(239,68,68,0.5) !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease !important;
+}
+
+.cart-page button[style*="rgba(239,68,68"]:hover {
+  background: linear-gradient(135deg, rgba(239,68,68,0.5), rgba(220,38,38,0.6)) !important;
+  transform: scale(1.15) rotate(5deg) !important;
+  box-shadow: 0 6px 20px rgba(239,68,68,0.5) !important;
+}
+
+/* Back to Cart button */
+.cart-page button[style*="Back to Cart"] {
+  background: rgba(59,130,246,0.2) !important;
+  border: 1px solid rgba(59,130,246,0.4) !important;
+  border-radius: 12px !important;
+  color: #60a5fa !important;
+  padding: 12px 20px !important;
+  font-weight: 700 !important;
+  transition: all 0.3s ease !important;
+}
+
+.cart-page button[style*="Back to Cart"]:hover {
+  background: rgba(59,130,246,0.3) !important;
+  transform: translateX(-5px) !important;
+  box-shadow: 0 6px 20px rgba(59,130,246,0.3) !important;
+}
+
+/* ========================================
+   ADD ITEM FORM - PROFESSIONAL SECTIONS
+   ======================================== */
+
+/* Admin-style Labels - Clean and minimal */
+.cart-page [style*="maxWidth: 600px"] label {
+  background: transparent !important;
+  padding: 0 0 8px 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin-bottom: 8px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  text-transform: none !important;
+  color: #93c5fd !important;
+  box-shadow: none !important;
+  display: block !important;
+}
+
+.cart-page [style*="maxWidth: 600px"] label[style*="display: flex"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* Admin-style Select dropdowns */
+.cart-page [style*="maxWidth: 600px"] select {
+  background: rgba(20,40,80,0.6) !important;
+  border: 1px solid rgba(59,130,246,0.25) !important;
+  border-radius: 6px !important;
+  padding: 14px 16px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: #e5e7eb !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2393c5fd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px !important;
+  padding-right: 40px !important;
+}
+
+.cart-page [style*="maxWidth: 600px"] select:hover {
+  border-color: rgba(59,130,246,0.4) !important;
+  background-color: rgba(20,40,80,0.7) !important;
+}
+
+.cart-page [style*="maxWidth: 600px"] select:focus {
+  border-color: rgba(59,130,246,0.6) !important;
+  background-color: rgba(20,40,80,0.8) !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15) !important;
+}
+
+/* Number inputs - Admin style */
+.cart-page [style*="maxWidth: 600px"] input[type="number"] {
+  background: rgba(20,40,80,0.6) !important;
+  border: 1px solid rgba(59,130,246,0.25) !important;
+  border-radius: 6px !important;
+  padding: 14px 16px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: #e5e7eb !important;
+  text-align: left !important;
+}
+
+/* Image selection grid */
+.cart-page [style*="maxWidth: 600px"] div[style*="gridTemplateColumns: repeat(auto-fit"] {
+  gap: 16px !important;
+  padding: 16px !important;
+  background: rgba(15,23,42,0.3) !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(59,130,246,0.15) !important;
+}
+
+/* Individual image thumbnails */
+.cart-page [style*="maxWidth: 600px"] div[style*="gridTemplateColumns: repeat(auto-fit"] > div {
+  border: 3px solid rgba(59,130,246,0.3) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+  position: relative !important;
+}
+
+.cart-page [style*="maxWidth: 600px"] div[style*="gridTemplateColumns: repeat(auto-fit"] > div::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(59,130,246,0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.cart-page [style*="maxWidth: 600px"] div[style*="gridTemplateColumns: repeat(auto-fit"] > div:hover {
+  transform: translateY(-6px) scale(1.08) !important;
+  border-color: rgba(59,130,246,0.7) !important;
+  box-shadow: 0 12px 32px rgba(59,130,246,0.5) !important;
+}
+
+.cart-page [style*="maxWidth: 600px"] div[style*="gridTemplateColumns: repeat(auto-fit"] > div:hover::after {
+  opacity: 1;
+}
+
+/* Selected image highlight */
+.cart-page [style*="maxWidth: 600px"] div[style*="border: '2px solid var(--accent-1)"] {
+  border: 3px solid #60a5fa !important;
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.3), 
+              0 8px 24px rgba(59,130,246,0.5) !important;
+  transform: scale(1.05) !important;
+}
+
+/* URL input for custom image */
+.cart-page [style*="maxWidth: 600px"] input[type="url"] {
+  background: linear-gradient(135deg, rgba(30,58,138,0.3), rgba(15,23,42,0.5)) !important;
+  border: 2px dashed rgba(59,130,246,0.4) !important;
+  border-radius: 14px !important;
+  padding: 14px 18px !important;
+  font-style: italic !important;
+}
+
+/* Textarea for customization */
+.cart-page [style*="maxWidth: 600px"] textarea {
+  background: linear-gradient(135deg, rgba(30,58,138,0.3), rgba(15,23,42,0.5)) !important;
+  border: 2px solid rgba(59,130,246,0.25) !important;
+  border-radius: 14px !important;
+  padding: 16px 20px !important;
+  min-height: 100px !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  resize: vertical !important;
+}
+
+.cart-page [style*="maxWidth: 600px"] textarea:focus {
+  border-color: rgba(59,130,246,0.6) !important;
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.2), 
+              0 4px 16px rgba(59,130,246,0.25) !important;
+}
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  .cart-page { padding: 36px 16px 64px; }
+}
+@media (max-width: 640px) {
+  .cart-page { padding: 28px 12px 56px; }
+  .cart-page [style*="maxWidth: 600px"] {
+    max-width: 95% !important;
+    padding: 20px !important;
+  }
+}

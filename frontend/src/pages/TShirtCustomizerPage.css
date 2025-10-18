@@ -1,0 +1,316 @@
+/* TShirtCustomizerPage.css */
+
+.customizer-page {
+  padding: 28px;
+  padding-top: 108px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1628 0%, #0f1b2e 50%, #0a1628 100%);
+  color: #e2e8f0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.customizer-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.customizer-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #60a5fa);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0;
+  text-shadow: 0 0 40px rgba(96, 165, 250, 0.3);
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.customizer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 360 Viewer Section */
+.viewer-section {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), rgba(17, 24, 39, 0.4));
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4),
+              0 0 60px rgba(59, 130, 246, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+}
+
+.viewer-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.viewer-section:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5),
+              0 0 80px rgba(59, 130, 246, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+.section-title {
+  color: #60a5fa;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+.viewer-controls {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Buttons */
+.btn-update,
+.btn-save {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-update::before,
+.btn-save::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-update:hover::before,
+.btn-save:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-update {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+}
+
+.btn-update:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.5);
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+}
+
+.btn-save:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+}
+
+.btn-update:active,
+.btn-save:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Editor Section */
+.editor-section {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), rgba(17, 24, 39, 0.4));
+  border: 2px solid rgba(139, 92, 246, 0.3);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4),
+              0 0 60px rgba(139, 92, 246, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+}
+
+.editor-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
+  animation: rotateReverse 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotateReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.editor-section:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5),
+              0 0 80px rgba(139, 92, 246, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+.editor-section .section-title {
+  color: #a78bfa;
+  position: relative;
+  z-index: 1;
+}
+
+/* Pre-Designs Section */
+.predesigns-section {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), rgba(17, 24, 39, 0.4));
+  border: 2px solid rgba(16, 185, 129, 0.3);
+  margin: 40px auto;
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 1600px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4),
+              0 0 60px rgba(16, 185, 129, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.predesigns-section::before {
+  content: '';
+  position: absolute;
+  bottom: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+  animation: rotate 25s linear infinite;
+  pointer-events: none;
+}
+
+.predesigns-section:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5),
+              0 0 80px rgba(16, 185, 129, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+.predesigns-section .section-title {
+  color: #34d399;
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .customizer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .viewer-section,
+  .editor-section {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .customizer-page {
+    padding: 16px;
+    padding-top: 88px;
+  }
+
+  .customizer-title {
+    font-size: 2rem;
+  }
+
+  .customizer-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .viewer-section,
+  .editor-section {
+    min-height: 400px;
+    padding: 20px;
+  }
+
+  .viewer-controls {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-update,
+  .btn-save {
+    width: 100%;
+  }
+
+  .predesigns-section {
+    margin: 20px 0;
+    padding: 20px;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+}

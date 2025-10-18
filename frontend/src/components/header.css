@@ -1,0 +1,341 @@
+.navbar {
+  width: 100%;
+  background-image: linear-gradient(to right, #070024, #1a283f, #070024);
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 15px 0;
+  height: 80px;
+  display: flex;
+  align-items: center;
+}
+  
+/* Main container: 3 zones (left, center, right) */
+.navbar .container {
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+  
+/* Brand Section (Left) */
+.navbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: white;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+  
+.navbar .brand-logo {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 8px;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.35));
+}
+  
+.navbar .brand-name {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-right: 30px;
+  background: linear-gradient(90deg, #00e1ff, #006eff, #ae00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 18px rgba(0, 110, 255, 0.3);
+}
+  
+/* Center: Search + Nav Links in one row */
+.navbar .center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+  margin-left: 40px;
+  overflow: hidden;
+  min-width: 0;
+}
+  
+/* Search Bar */
+.navbar .search-bar {
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+  flex-shrink: 0;
+  margin-right: 20px;
+}
+  
+.navbar .search-bar .search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  width: 20px;
+  height: 20px;
+}
+  
+.navbar .search-bar input {
+  width: 80%;
+  padding: 12px 14px 12px 44px;
+  height: 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgb(255, 255, 255);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+  
+.navbar .search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+  
+.navbar .search-bar input:focus {
+  border-color: transparent;
+  box-shadow: 0 0 6px rgba(0, 225, 255, 0.8),
+              0 0 12px rgba(0, 110, 255, 0.7),
+              0 0 18px rgba(174, 0, 255, 0.6);
+  background: rgba(255, 255, 255, 0.95);
+  color: #000000;
+  font-weight: 600;
+}
+  
+/* Nav Links */
+.navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  overflow: hidden;
+  flex-wrap: nowrap;
+}
+  
+.navbar .nav-item {
+  color: rgba(255, 255, 255, 0.85);
+  padding: 8px 12px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  position: relative;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+  
+.navbar .nav-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Active state */
+.navbar .nav-item.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  font-weight: 600;
+}
+
+/* Underline for active */
+.navbar .nav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 3px;
+  width: 60%;
+  background: linear-gradient(90deg, #00e1ff, #006eff, #ae00ff);
+  border-radius: 2px;
+}
+  
+.navbar .right-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 20px;
+  flex-shrink: 0;
+  min-width: fit-content;
+}
+  
+/* Icon Buttons */
+.navbar .icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  cursor: pointer;
+  color: white;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  width: 36px;
+  height: 36px;
+}
+
+/* Hover effect with gradient glow */
+.navbar .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 12px rgba(0, 225, 255, 0.4);
+  transform: scale(1.05);
+}
+
+/* Icon inside the button */
+.navbar .icon {
+  width: 18px;
+  height: 18px;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+.navbar .icon-btn:hover .icon {
+  color: #fff;
+}
+  
+/* Cart Badge */
+.navbar .cart {
+  position: relative;
+}
+
+.navbar .cart-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  background: #ef4444;
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 700;
+  border-radius: 50%;
+  padding: 2px 5px;
+  min-width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.5);
+}
+
+/* Responsive Navbar */
+@media (max-width: 1200px) {
+  .navbar .container {
+    padding: 0 20px;
+  }
+
+  .navbar .center {
+    gap: 15px;
+    margin-left: 20px;
+  }
+
+  .navbar .search-bar {
+    width: 180px;
+  }
+
+  .navbar .nav-item {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .navbar .nav-links {
+    gap: 3px;
+  }
+
+  .navbar .right-icons {
+    margin-left: 15px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .navbar .nav-item {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .navbar .search-bar {
+    width: 150px;
+  }
+
+  .navbar .center {
+    gap: 10px;
+    margin-left: 15px;
+  }
+
+  .navbar .nav-links {
+    gap: 2px;
+  }
+
+  .navbar .right-icons {
+    margin-left: 10px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 70px;
+  }
+
+  .navbar .container {
+    padding: 0 15px;
+  }
+
+  .navbar .brand-name {
+    font-size: 1.2rem;
+  }
+
+  .navbar .brand-logo {
+    width: 35px;
+    height: 35px;
+  }
+
+  .navbar .center {
+    gap: 10px;
+    margin-left: 10px;
+  }
+
+  .navbar .search-bar {
+    width: 150px;
+  }
+
+  .navbar .nav-links {
+    gap: 2px;
+  }
+
+  .navbar .nav-item {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .navbar .icon-btn {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+  }
+
+  .navbar .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .navbar .right-icons {
+    gap: 6px;
+  }
+}

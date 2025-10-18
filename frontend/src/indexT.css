@@ -1,0 +1,4 @@
+/* indexT.css */
+@import "tailwindcss/preflight";
+@tailwind utilities;
+

@@ -1,0 +1,554 @@
+/* FAQ Page Professional Styling */
+
+.faq-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 40px 80px;
+  font-family: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0a1628 0%, #0f172a 30%, #1e293b 70%, #0f172a 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.faq-page::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.2), transparent 70%);
+  pointer-events: none;
+  animation: float 20s ease-in-out infinite;
+}
+
+.faq-page::after {
+  content: '';
+  position: absolute;
+  bottom: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 70%);
+  pointer-events: none;
+  animation: float 25s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(50px, 50px); }
+}
+
+/* WhatsApp Help Section */
+.whatsapp-box {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.15));
+  backdrop-filter: blur(20px);
+  color: white;
+  padding: 48px;
+  border-radius: 24px;
+  margin-bottom: 60px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 
+              0 0 80px rgba(16, 185, 129, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(16, 185, 129, 0.4);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.whatsapp-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.15), transparent 70%);
+  animation: rotate 15s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.whatsapp-box:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 
+              0 0 100px rgba(16, 185, 129, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border-color: rgba(16, 185, 129, 0.6);
+}
+
+.whatsapp-box h3 {
+  margin: 0 0 16px 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.whatsapp-box p {
+  margin: 0 0 24px 0;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.9);
+  position: relative;
+  z-index: 1;
+}
+
+.whatsapp-btn {
+  background: linear-gradient(135deg, #10b981, #059669, #10b981);
+  background-size: 200% 200%;
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  animation: gradientShift 3s ease infinite, whatsappPulse 2s ease-in-out infinite;
+}
+
+.whatsapp-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.whatsapp-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes whatsappPulse {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.6);
+  }
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(16, 185, 129, 0.6);
+}
+
+/* Page Title */
+.faq-page h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  text-align: center;
+  margin: 0 0 24px 0;
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #ec4899 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -2px;
+  position: relative;
+  z-index: 1;
+  animation: gradientShift 5s ease infinite;
+  text-shadow: 0 0 80px rgba(96, 165, 250, 0.5);
+}
+
+.faq-page h1::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 6px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+  margin: 24px auto 60px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.5);
+  animation: expandWidth 2s ease-in-out infinite alternate;
+}
+
+@keyframes expandWidth {
+  0% { width: 120px; }
+  100% { width: 160px; }
+}
+
+/* Search Section */
+.faq-search-form {
+  margin-bottom: 50px;
+  position: relative;
+  display: flex;
+  gap: 16px;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  z-index: 10;
+}
+
+.faq-search-input {
+  flex: 1;
+  padding: 20px 28px;
+  border-radius: 20px;
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  background: rgba(15, 23, 42, 0.9);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+}
+
+.faq-search-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25),
+              0 12px 32px rgba(0, 0, 0, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 1);
+  transform: translateY(-2px);
+}
+
+.faq-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+}
+
+.faq-search-btn {
+  padding: 20px 48px;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  background-size: 200% 200%;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.faq-search-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.faq-search-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.faq-search-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.6);
+  background-position: 100% 50%;
+}
+
+/* Search Suggestions Dropdown */
+.faq-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 120px;
+  margin-top: 12px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  border-radius: 16px;
+  z-index: 100;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  max-height: 400px;
+  overflow-y: auto;
+  backdrop-filter: blur(20px);
+}
+
+.faq-suggestion-item {
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.faq-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.faq-suggestion-item:hover,
+.faq-suggestion-item.active {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* Accordion Container */
+.faq-accordion {
+  max-width: 950px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.faq-accordion-item {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9));
+  border-radius: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(59, 130, 246, 0.25);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(20px);
+  position: relative;
+}
+
+.faq-accordion-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.faq-accordion-item:hover::before {
+  left: 100%;
+}
+
+.faq-accordion-item:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 
+              0 0 60px rgba(59, 130, 246, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-color: rgba(59, 130, 246, 0.5);
+  transform: translateY(-4px) scale(1.01);
+}
+
+.faq-accordion-button {
+  width: 100%;
+  text-align: left;
+  padding: 28px 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.faq-accordion-button:hover {
+  color: #60a5fa;
+  padding-left: 36px;
+}
+
+.faq-accordion-icon {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #60a5fa;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 2px solid rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.faq-accordion-button:hover .faq-accordion-icon {
+  background: rgba(59, 130, 246, 0.3);
+  transform: scale(1.15) rotate(90deg);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+.faq-accordion-item.open .faq-accordion-icon {
+  transform: rotate(135deg);
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+}
+
+.faq-accordion-content {
+  padding: 0 32px 32px 32px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+  line-height: 1.9;
+  animation: slideDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-top: 2px solid rgba(59, 130, 246, 0.15);
+  margin-top: 12px;
+  padding-top: 24px;
+  font-weight: 400;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Category Badge (if you want to add categories) */
+.faq-category-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* Loading & Error States */
+.faq-loading,
+.faq-error {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.faq-error {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 16px;
+  margin: 20px auto;
+  max-width: 600px;
+  backdrop-filter: blur(10px);
+}
+
+/* Empty State */
+.faq-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.faq-empty h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .faq-page {
+    margin-top: 80px;
+    padding: 20px 15px;
+  }
+
+  .faq-page h1 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  .whatsapp-box {
+    padding: 24px 20px;
+  }
+
+  .whatsapp-box h3 {
+    font-size: 1.4rem;
+  }
+
+  .whatsapp-box p {
+    font-size: 1rem;
+  }
+
+  .faq-search-form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .faq-search-btn {
+    width: 100%;
+  }
+
+  .faq-suggestions {
+    right: 0;
+  }
+
+  .faq-accordion-button {
+    padding: 16px 18px;
+    font-size: 1rem;
+  }
+
+  .faq-accordion-content {
+    padding: 0 18px 18px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-page h1 {
+    font-size: 1.75rem;
+  }
+
+  .whatsapp-btn {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+
+  .faq-search-input {
+    padding: 14px 16px;
+    font-size: 0.95rem;
+  }
+
+  .faq-search-btn {
+    padding: 14px 24px;
+    font-size: 0.95rem;
+  }
+}
